@@ -1,0 +1,29 @@
+sources: {np.str_('gprmax')} | scenes kept 312 of 312
+patches 594 class counts {'clean': np.int64(288), 'clutter': np.int64(78), 'AT': np.int64(77), 'AP': np.int64(77), 'BAP': np.int64(74)}
+seed0 fold0: AEgate+CNN+KAN=0.808  AEgate+CNN+MLP=0.836  (174s)
+seed0 fold1: AEgate+CNN+KAN=0.888  AEgate+CNN+MLP=0.841  (109s)
+seed0 fold2: AEgate+CNN+KAN=0.921  AEgate+CNN+MLP=0.921  (77s)
+seed0 fold3: AEgate+CNN+KAN=0.923  AEgate+CNN+MLP=0.923  (76s)
+seed0 fold4: AEgate+CNN+KAN=0.918  AEgate+CNN+MLP=0.918  (75s)
+seed1 fold0: AEgate+CNN+KAN=0.857  AEgate+CNN+MLP=0.843  (76s)
+seed1 fold1: AEgate+CNN+KAN=0.920  AEgate+CNN+MLP=0.897  (75s)
+seed1 fold2: AEgate+CNN+KAN=0.963  AEgate+CNN+MLP=0.962  (76s)
+seed1 fold3: AEgate+CNN+KAN=0.892  AEgate+CNN+MLP=0.905  (76s)
+seed1 fold4: AEgate+CNN+KAN=0.923  AEgate+CNN+MLP=0.906  (75s)
+
+=== overall (mean/std over folds x seeds) ===
+                macro_f1        oracle_macro_f1        false_alarm        detection_recall        type_acc_on_objects       
+                   mean    std            mean    std        mean    std             mean    std                mean    std
+model                                                                                                                      
+AEgate+CNN+KAN    0.901  0.043           0.963  0.027       0.047  0.051            0.921  0.042               0.885  0.037
+AEgate+CNN+MLP    0.895  0.042           0.955  0.041       0.047  0.051            0.921  0.042               0.878  0.035
+
+=== by soil (macro-F1) ===
+ model        AEgate+CNN+KAN  AEgate+CNN+MLP
+soil                                       
+dry_humus             0.897           0.898
+dry_limy              0.982           0.985
+dry_sandy             0.865           0.861
+humid_humus           0.864           0.857
+humid_limy            0.833           0.833
+humid_sandy           0.919           0.891

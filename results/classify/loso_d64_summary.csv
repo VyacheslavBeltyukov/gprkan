@@ -1,0 +1,8 @@
+,macro_f1,macro_f1,oracle_macro_f1,oracle_macro_f1,false_alarm,false_alarm,detection_recall,detection_recall,type_acc_on_objects,type_acc_on_objects
+,mean,std,mean,std,mean,std,mean,std,mean,std
+model,,,,,,,,,,
+AE+KAN,0.684,0.127,0.762,0.105,0.152,0.314,0.779,0.197,0.638,0.189
+AE+MLP,0.659,0.111,0.742,0.072,0.152,0.314,0.779,0.197,0.605,0.161
+AE+RF,0.677,0.108,0.758,0.095,0.152,0.314,0.779,0.197,0.631,0.169
+AE+SVM,0.678,0.118,0.765,0.084,0.152,0.314,0.779,0.197,0.63,0.18
+CNN-e2e,0.87,0.101,0.858,0.114,0.015,0.02,0.891,0.089,0.819,0.138

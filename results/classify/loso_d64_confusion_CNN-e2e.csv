@@ -1,0 +1,6 @@
+,pred_clean,pred_clutter,pred_AT,pred_AP,pred_BAP
+true_clean,851,9,4,0,0
+true_clutter,83,136,14,1,0
+true_AT,16,20,190,5,0
+true_AP,2,14,10,205,0
+true_BAP,0,2,0,0,220

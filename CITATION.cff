@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or the synthetic dataset, please cite it as below."
+title: "gprkan: code and experiment protocols for 'Comparative analysis of neural network architectures for landmine type recognition from ground-penetrating radar data considering soil characteristics'"
+type: software
+license: MIT
+version: 1.0.0
+date-released: 2026-12-11
+authors:
+  - family-names: Peleshchak
+    given-names: Roman
+    affiliation: "Lviv Polytechnic National University, Department of Information Systems and Technologies"
+    orcid: "https://orcid.org/0000-0002-0536-3252"
+  - family-names: Beltiukov
+    given-names: Viacheslav
+    affiliation: "Lviv Polytechnic National University, Department of Information Systems and Technologies"
+    orcid: "https://orcid.org/0009-0007-1027-1540"
+# repository-code: https://github.com/<user>/<repo>      (fill in after publishing)
+# doi: 10.5281/zenodo.<id>                                (fill in after the Zenodo release)
+keywords:
+  - ground-penetrating radar
+  - landmine recognition
+  - autoencoder
+  - Kolmogorov-Arnold network
+  - gprMax

@@ -1,0 +1,5 @@
+,macro_f1,macro_f1,oracle_macro_f1,oracle_macro_f1,false_alarm,false_alarm,detection_recall,detection_recall,type_acc_on_objects,type_acc_on_objects
+,mean,std,mean,std,mean,std,mean,std,mean,std
+model,,,,,,,,,,
+AEgate+CNN+KAN,0.899,0.048,0.961,0.032,0.047,0.051,0.921,0.042,0.882,0.046
+AEgate+CNN+MLP,0.907,0.047,0.97,0.03,0.047,0.051,0.921,0.042,0.892,0.043

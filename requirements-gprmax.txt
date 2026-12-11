@@ -1,0 +1,11 @@
+# окреме середовище (Python 3.10/3.11) лише для gprMax
+numpy
+scipy
+h5py
+cython
+matplotlib
+terminaltables
+tqdm
+psutil
+colorama
+# gprMax встановлюється з GitHub: див. README

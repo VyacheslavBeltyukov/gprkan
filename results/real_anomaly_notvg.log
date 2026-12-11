@@ -1,0 +1,27 @@
+﻿profiles (66, 170, 440) clean 12 with objects 54
+TVG alpha 0.0, depth samples 170 -> patch height 176
+clean blocks: [[0, 1, 2, 3, 4, 5], [6, 7, 8, 20, 21, 22]]
+A1 seed0: AE dual: z-drift A(x)=0.912  AE: recon MSE=0.863  PCA recon error=0.878  Energy (mean |x|)=0.705  (60s)
+A1 seed1: AE dual: z-drift A(x)=0.931  AE: recon MSE=0.869  PCA recon error=0.875  Energy (mean |x|)=0.705  (59s)
+A1 seed2: AE dual: z-drift A(x)=0.918  AE: recon MSE=0.867  PCA recon error=0.877  Energy (mean |x|)=0.705  (59s)
+A2 seed0: AE dual: z-drift A(x)=0.915  AE: recon MSE=0.929  PCA recon error=0.878  Energy (mean |x|)=0.705  (59s)
+A2 seed1: AE dual: z-drift A(x)=0.912  AE: recon MSE=0.937  PCA recon error=0.875  Energy (mean |x|)=0.705  (59s)
+A2 seed2: AE dual: z-drift A(x)=0.918  AE: recon MSE=0.927  PCA recon error=0.877  Energy (mean |x|)=0.705  (59s)
+A3 seed0: AE dual: z-drift A(x)=0.949  AE: recon MSE=0.912  PCA recon error=0.878  Energy (mean |x|)=0.705  (59s)
+A3 seed1: AE dual: z-drift A(x)=0.866  AE: recon MSE=0.910  PCA recon error=0.875  Energy (mean |x|)=0.705  (59s)
+A3 seed2: AE dual: z-drift A(x)=0.886  AE: recon MSE=0.900  PCA recon error=0.877  Energy (mean |x|)=0.705  (59s)
+                              auc_profile        ap_profile        tpr_at_fpr5        auc_patch_weak       
+                                     mean    std       mean    std        mean    std           mean    std
+method                variant                                                                              
+AE dual: z-drift A(x) A1            0.920  0.009      0.981  0.003       0.586  0.043          0.787  0.007
+                      A2            0.915  0.003      0.981  0.001       0.679  0.102          0.786  0.003
+                      A3            0.900  0.043      0.979  0.009       0.778  0.096          0.794  0.011
+AE: recon MSE         A1            0.866  0.003      0.968  0.002       0.543  0.043          0.745  0.010
+                      A2            0.931  0.005      0.984  0.001       0.691  0.039          0.778  0.004
+                      A3            0.907  0.007      0.980  0.001       0.691  0.043          0.784  0.007
+Energy (mean |x|)     A1            0.705  0.000      0.920  0.000       0.222  0.000          0.648  0.000
+                      A2            0.705  0.000      0.920  0.000       0.222  0.000          0.648  0.000
+                      A3            0.705  0.000      0.920  0.000       0.222  0.000          0.648  0.000
+PCA recon error       A1            0.877  0.002      0.972  0.000       0.605  0.011          0.749  0.000
+                      A2            0.877  0.002      0.972  0.000       0.605  0.011          0.749  0.000
+                      A3            0.877  0.002      0.972  0.000       0.605  0.011          0.749  0.000

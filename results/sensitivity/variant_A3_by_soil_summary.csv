@@ -1,0 +1,13 @@
+soil,model,macro_f1,false_alarm,detection_recall
+dry_humus,AEgate+CNN+KAN,0.915,0.1,0.964
+dry_humus,AEgate+CNN+MLP,0.909,0.1,0.964
+dry_limy,AEgate+CNN+KAN,0.952,0.0,0.978
+dry_limy,AEgate+CNN+MLP,0.971,0.0,0.978
+dry_sandy,AEgate+CNN+KAN,0.852,0.062,0.876
+dry_sandy,AEgate+CNN+MLP,0.852,0.062,0.876
+humid_humus,AEgate+CNN+KAN,0.823,0.0,0.792
+humid_humus,AEgate+CNN+MLP,0.807,0.0,0.792
+humid_limy,AEgate+CNN+KAN,0.829,0.0,0.758
+humid_limy,AEgate+CNN+MLP,0.829,0.0,0.758
+humid_sandy,AEgate+CNN+KAN,0.806,0.0,0.786
+humid_sandy,AEgate+CNN+MLP,0.791,0.0,0.786

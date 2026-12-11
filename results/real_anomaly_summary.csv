@@ -1,0 +1,15 @@
+,,auc_profile,auc_profile,ap_profile,ap_profile,tpr_at_fpr5,tpr_at_fpr5,auc_patch_weak,auc_patch_weak
+,,mean,std,mean,std,mean,std,mean,std
+method,variant,,,,,,,,
+AE dual: z-drift A(x),A1,0.386,0.019,0.792,0.008,0.037,0.0,0.524,0.007
+AE dual: z-drift A(x),A2,0.39,0.003,0.778,0.012,0.025,0.043,0.475,0.014
+AE dual: z-drift A(x),A3,0.474,0.027,0.762,0.001,0.0,0.0,0.453,0.01
+AE: recon MSE,A1,0.426,0.023,0.826,0.01,0.154,0.039,0.522,0.005
+AE: recon MSE,A2,0.409,0.009,0.803,0.008,0.062,0.047,0.528,0.008
+AE: recon MSE,A3,0.41,0.03,0.768,0.02,0.012,0.021,0.519,0.004
+Energy (mean |x|),A1,0.383,0.0,0.734,0.0,0.0,0.0,0.461,0.0
+Energy (mean |x|),A2,0.383,0.0,0.734,0.0,0.0,0.0,0.461,0.0
+Energy (mean |x|),A3,0.383,0.0,0.734,0.0,0.0,0.0,0.461,0.0
+PCA recon error,A1,0.574,0.0,0.855,0.0,0.148,0.0,0.589,0.0
+PCA recon error,A2,0.574,0.0,0.855,0.0,0.148,0.0,0.589,0.0
+PCA recon error,A3,0.574,0.0,0.855,0.0,0.148,0.0,0.589,0.0

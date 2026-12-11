@@ -1,0 +1,46 @@
+﻿sources: {np.str_('gprmax')} | scenes kept 312 of 312
+patches 594 class counts {'clean': np.int64(288), 'clutter': np.int64(78), 'AT': np.int64(77), 'AP': np.int64(77), 'BAP': np.int64(74)}
+seed0 fold0: AE+KAN=0.705  AE+MLP=0.689  AE+SVM=0.698  AE+RF=0.699  CNN-e2e=0.914  (20s)
+seed0 fold1: AE+KAN=0.683  AE+MLP=0.640  AE+SVM=0.662  AE+RF=0.688  CNN-e2e=0.832  (18s)
+seed0 fold2: AE+KAN=0.712  AE+MLP=0.680  AE+SVM=0.707  AE+RF=0.703  CNN-e2e=0.839  (19s)
+seed0 fold3: AE+KAN=0.787  AE+MLP=0.730  AE+SVM=0.802  AE+RF=0.774  CNN-e2e=0.880  (18s)
+seed0 fold4: AE+KAN=0.726  AE+MLP=0.695  AE+SVM=0.742  AE+RF=0.696  CNN-e2e=0.922  (18s)
+seed1 fold0: AE+KAN=0.723  AE+MLP=0.698  AE+SVM=0.707  AE+RF=0.693  CNN-e2e=0.942  (18s)
+seed1 fold1: AE+KAN=0.677  AE+MLP=0.683  AE+SVM=0.709  AE+RF=0.693  CNN-e2e=0.857  (18s)
+seed1 fold2: AE+KAN=0.651  AE+MLP=0.608  AE+SVM=0.652  AE+RF=0.649  CNN-e2e=0.860  (18s)
+seed1 fold3: AE+KAN=0.723  AE+MLP=0.664  AE+SVM=0.709  AE+RF=0.777  CNN-e2e=0.898  (18s)
+seed1 fold4: AE+KAN=0.807  AE+MLP=0.732  AE+SVM=0.767  AE+RF=0.744  CNN-e2e=0.900  (18s)
+seed2 fold0: AE+KAN=0.707  AE+MLP=0.660  AE+SVM=0.740  AE+RF=0.704  CNN-e2e=0.910  (18s)
+seed2 fold1: AE+KAN=0.709  AE+MLP=0.778  AE+SVM=0.804  AE+RF=0.694  CNN-e2e=0.916  (18s)
+seed2 fold2: AE+KAN=0.706  AE+MLP=0.682  AE+SVM=0.707  AE+RF=0.712  CNN-e2e=0.861  (18s)
+seed2 fold3: AE+KAN=0.767  AE+MLP=0.773  AE+SVM=0.804  AE+RF=0.787  CNN-e2e=0.894  (19s)
+seed2 fold4: AE+KAN=0.655  AE+MLP=0.609  AE+SVM=0.695  AE+RF=0.682  CNN-e2e=0.916  (18s)
+
+=== overall (mean/std over folds x seeds) ===
+         macro_f1        oracle_macro_f1        false_alarm        detection_recall        type_acc_on_objects       
+            mean    std            mean    std        mean    std             mean    std                mean    std
+model                                                                                                               
+AE+KAN     0.716  0.044           0.802  0.070       0.066  0.067            0.777  0.051               0.638  0.045
+AE+MLP     0.688  0.050           0.763  0.049       0.066  0.067            0.777  0.051               0.607  0.051
+AE+RF      0.713  0.039           0.805  0.045       0.066  0.067            0.777  0.051               0.638  0.047
+AE+SVM     0.727  0.049           0.813  0.055       0.066  0.067            0.777  0.051               0.648  0.049
+CNN-e2e    0.889  0.033           0.884  0.044       0.016  0.016            0.896  0.029               0.845  0.046
+
+=== by soil (macro-F1) ===
+ model        AE+KAN  AE+MLP  AE+RF  AE+SVM  CNN-e2e
+soil                                               
+dry_humus     0.779   0.704  0.749   0.795    0.964
+dry_limy      0.853   0.821  0.847   0.901    0.995
+dry_sandy     0.775   0.747  0.772   0.759    0.915
+humid_humus   0.514   0.479  0.524   0.517    0.757
+humid_limy    0.619   0.651  0.631   0.630    0.821
+humid_sandy   0.566   0.564  0.582   0.583    0.800
+
+=== efficiency ===
+                 block  params     flops  latency_ms
+0      AE (dual-pass)   55825  24993792     1.24940
+1            KAN head    7616     34276     0.51885
+2  MLP head (matched)    7599     14756     0.02100
+3             CNN-e2e   60901  12386944     0.66945
+4        AE+KAN total   63441  25028068     1.76825
+5        AE+MLP total   63424  25008548     1.27040
