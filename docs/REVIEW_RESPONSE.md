@@ -147,9 +147,10 @@ macro-F1 двоетапної системи, k-fold, 5 фолдів × 2 seeds 
 
 ## 6. Відтворюваність
 
-* Код, конфігурації, протоколи експериментів (логи кожного фолду, CSV, рисунки): GitHub `<посилання>`, архів Zenodo
-  з DOI `<DOI>`.
-* Синтетичний датасет gprMax (312 B-scan, `.npz`) і вхідні файли `.in` — у релізі Zenodo; повна регенерація:
+* Код, конфігурації, протоколи експериментів (логи кожного фолду, CSV, рисунки): https://github.com/VyacheslavBeltyukov/gprkan,
+  архів Zenodo: https://doi.org/10.5281/zenodo.25102534.
+* Синтетичний датасет gprMax (312 B-scan, `.npz`): https://doi.org/10.5281/zenodo.25102831; повна регенерація
+  (вхідні файли `.in` створюються скриптом):
   `gprmax_tools/make_inputs.py` → `run_batch.py` → `convert_to_npz.py` (gprMax 4.0.1, коміт 0d6dc47).
 * Реальний датасет не перепубліковується; першоджерело — Bestagini et al., IEEE TGRS 59(1), 2021,
   doi:10.1109/TGRS.2020.2984951 (дані авторів: https://tinyurl.com/lndmn).

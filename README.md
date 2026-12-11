@@ -35,6 +35,10 @@ docs/
   REVIEW_RESPONSE.md      відповідь на зауваження рецензентів з посиланнями на результати
   PARAMETERS_SOURCES.md   обґрунтування параметрів мін і ґрунтів, джерела
 results/                протоколи експериментів: логи кожного фолду, CSV, рисунки (results/figures)
+  hybrid/               основні результати статті (усі системи, k-fold і LOSO)
+  classify/             перший запуск (22.10.2026, лише системи на ознаках AE; *_d64 — вікно глибини 64);
+                        збережено для повноти, числа трохи відрізняються від hybrid/ (там класифікатори ≥1000 кроків)
+  real_anomaly*_d64*    вікно 64 обрано вручну після перегляду даних — чесна оцінка: real_depth_nested_*
 ```
 
 ## 1. Встановлення (Windows / Linux, Python 3.12)
@@ -54,7 +58,7 @@ cd external\gprMax ; ..\..\.venv-gprmax\Scripts\python.exe -m pip install . --no
 ```
 
 ## 2. Дані
-* **Синтетика:** архів `data/synth/*.npz` — у релізі Zenodo (DOI: `<після публікації>`), або згенерувати заново
+* **Синтетика:** архів `data/synth/*.npz` — на Zenodo: https://doi.org/10.5281/zenodo.25102831, або згенерувати заново
   (~2,6 год на 6-ядерному CPU):
   ```powershell
   .\.venv-gprmax\Scripts\python.exe gprmax_tools\make_inputs.py --per-class 10 --clean 12
@@ -135,3 +139,6 @@ CNN+KAN (2-й етап) 75,9 тис. / 34,1 MFLOPs; наскрізна CNN 60,9 
 
 ## Ліцензія та цитування
 MIT (`LICENSE`). Як цитувати: `CITATION.cff`.
+
+* Код (архів Zenodo): https://doi.org/10.5281/zenodo.25102534
+* Синтетичний датасет gprMax: https://doi.org/10.5281/zenodo.25102831

@@ -14,8 +14,15 @@ authors:
     given-names: Viacheslav
     affiliation: "Lviv Polytechnic National University, Department of Information Systems and Technologies"
     orcid: "https://orcid.org/0009-0007-1027-1540"
-# repository-code: https://github.com/<user>/<repo>      (fill in after publishing)
-# doi: 10.5281/zenodo.<id>                                (fill in after the Zenodo release)
+repository-code: "https://github.com/VyacheslavBeltyukov/gprkan"
+doi: "10.5281/zenodo.25102534"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25102534"
+    description: "Software archive (Zenodo)"
+  - type: doi
+    value: "10.5281/zenodo.25102831"
+    description: "Synthetic gprMax B-scan dataset (Zenodo)"
 keywords:
   - ground-penetrating radar
   - landmine recognition
