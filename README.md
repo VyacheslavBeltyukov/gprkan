@@ -141,6 +141,7 @@ CNN+KAN (2-й етап) 75,9 тис. / 34,1 MFLOPs; наскрізна CNN 60,9 
 | Табл. 3 (macro-F1 усіх систем) | `results/hybrid/{kfold,loso}_summary.csv` (усі прогони — `*_rows.csv`) | 02 |
 | Вартість обчислень (абзац «Вартість обчислень») | `results/efficiency_all.csv` | 11 |
 | Табл. 4 (парні порівняння) | `results/stats/comparisons.csv`, `summary_ci.csv` | 04 |
+| Табл. 4, перевірка з усередненням ініціалізацій у фолді | `results/stats/comparisons_foldmean.csv` (`04_stats.py --fold-mean`) | 04 |
 | Табл. 5 (за ґрунтами) | `results/hybrid/{kfold,loso}_by_soil_summary.csv` | 02 |
 | Вартість обчислень | `results/hybrid/kfold_efficiency.csv` | 02 |
 | Рис. 2 (приклади B-scan) | `data/synth/*.npz` | 09 |

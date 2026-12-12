@@ -6,6 +6,10 @@ Nadeau-Bengio corrected resampled t-test, which accounts for the overlap of trai
 folds (plain std / t-tests over folds are too optimistic because the runs are not independent).
 
   python scripts/04_stats.py --rows results/hybrid/kfold_rows.csv results/hybrid/loso_rows.csv --out results/stats
+
+--fold-mean: first average the initialisations (seeds) inside every fold, then test the per-fold means
+(n = number of folds: 5 for k-fold, 6 for LOSO). This removes the dependence between seeds of the same fold;
+with n = 5 the smallest possible two-sided Wilcoxon p-value is 0.0625. Output: comparisons_foldmean.csv.
 """
 import argparse, os
 import numpy as np, pandas as pd
@@ -16,6 +20,7 @@ ap.add_argument("--rows", nargs="+", default=["results/hybrid/kfold_rows.csv", "
 ap.add_argument("--metrics", nargs="+", default=["macro_f1", "oracle_macro_f1"])
 ap.add_argument("--boot", type=int, default=10000)
 ap.add_argument("--out", default="results/stats")
+ap.add_argument("--fold-mean", action="store_true")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 
@@ -49,6 +54,8 @@ rng = np.random.default_rng(0)
 summ, comp = [], []
 for f in a.rows:
     d = pd.read_csv(f)
+    if a.fold_mean:
+        d = d.groupby(["model", "fold", "protocol"], as_index=False)[a.metrics].mean().assign(seed=0)
     proto = d["protocol"].iloc[0]
     tag = os.path.basename(f).replace("_rows.csv", "")
     n_folds = d["fold"].nunique()
@@ -81,8 +88,9 @@ for f in a.rows:
 
 S = pd.DataFrame(summ).round(4)
 C = pd.concat(comp).round(4)
-S.to_csv(os.path.join(a.out, "summary_ci.csv"), index=False)
-C.to_csv(os.path.join(a.out, "comparisons.csv"), index=False)
+sfx = "_foldmean" if a.fold_mean else ""
+S.to_csv(os.path.join(a.out, f"summary_ci{sfx}.csv"), index=False)
+C.to_csv(os.path.join(a.out, f"comparisons{sfx}.csv"), index=False)
 pd.set_option("display.width", 250)
 print(S.to_string(index=False))
 print()
