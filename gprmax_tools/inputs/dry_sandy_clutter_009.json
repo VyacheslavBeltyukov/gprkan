@@ -1,0 +1,14 @@
+{
+ "name": "dry_sandy_clutter_009",
+ "soil_id": 0,
+ "soil_name": "dry_sandy",
+ "cls": "clutter",
+ "cx_m": 0.708368950460476,
+ "cx_trace": 30.4184475230238,
+ "depth_m": 0.08780172741160391,
+ "seed": 22,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

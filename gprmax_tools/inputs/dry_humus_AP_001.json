@@ -1,0 +1,14 @@
+{
+ "name": "dry_humus_AP_001",
+ "soil_id": 1,
+ "soil_name": "dry_humus",
+ "cls": "AP",
+ "cx_m": 0.7067299470160894,
+ "cx_trace": 30.336497350804468,
+ "depth_m": 0.03656744832487785,
+ "seed": 86,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

@@ -1,0 +1,14 @@
+{
+ "name": "humid_humus_AT_004",
+ "soil_id": 4,
+ "soil_name": "humid_humus",
+ "cls": "AT",
+ "cx_m": 0.9105646688878075,
+ "cx_trace": 40.528233444390374,
+ "depth_m": 0.10227070465651204,
+ "seed": 235,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

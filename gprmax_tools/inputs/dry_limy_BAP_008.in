@@ -1,0 +1,18 @@
+#title: dry_limy_BAP_008
+#domain: 1.6 0.7 0.004
+#dx_dy_dz: 0.004 0.004 0.004
+#time_window: 1.2e-08
+#material: 3.0 0.0 1.0 0.0 plastic
+#material: 3.0 1e-9 1.0 0.0 explosive
+#material: 7.0 0.001 1.0 0.0 stone
+#soil_peplinski: 0.4 0.15 1.5 2.71 0.02 0.06 soil
+#fractal_box: 0 0 0 1.6 0.5 0.004 1.5 1 1 1 50 soil soilbox 155
+#box: 0.7951 0.3612 0 0.8702 0.4055 0.004 plastic
+#box: 0.8051 0.3692 0 0.8602 0.3975 0.004 explosive
+#box: 0.8277 0.3935 0 0.8377 0.4055 0.004 pec
+#box: 0.8307 0.4055 0 0.8347 0.4900 0.004 pec
+#waveform: ricker 1 900000000 wave
+#hertzian_dipole: z 0.1 0.58 0 wave
+#rx: 0.1 0.58 0
+#src_steps: 0.02 0 0
+#rx_steps: 0.02 0 0

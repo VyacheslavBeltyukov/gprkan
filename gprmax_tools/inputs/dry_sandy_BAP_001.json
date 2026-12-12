@@ -1,0 +1,14 @@
+{
+ "name": "dry_sandy_BAP_001",
+ "soil_id": 0,
+ "soil_name": "dry_sandy",
+ "cls": "BAP",
+ "cx_m": 0.883755801626382,
+ "cx_trace": 39.1877900813191,
+ "depth_m": 0.03733572730589088,
+ "seed": 44,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

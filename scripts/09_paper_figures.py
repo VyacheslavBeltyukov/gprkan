@@ -214,15 +214,16 @@ save(fig, "fig7_error_causes.png")
 # ---------------------------------------------------------------- fig 5: sensitivity
 sm = pd.read_csv("results/sensitivity/summary.csv")
 default = {"learning rate": "2e-3", "batch size": "128", "AE latent (A1 x16 / A2 x32 / A3 x64)": "A1",
-           "KAN grid G": "10", "KAN hidden width": "16"}
+           "KAN grid G": "10", "KAN hidden width": "16", "AE batch size": "64", "TVG coefficient": "0.015"}
 order = {"learning rate": ["5e-4", "1e-3", "2e-3", "5e-3"], "batch size": ["32", "64", "128", "256"],
          "AE latent (A1 x16 / A2 x32 / A3 x64)": ["A1", "A2", "A3"], "KAN grid G": ["5", "10", "20"],
-         "KAN hidden width": ["8", "16", "32"]}
-titles = {"learning rate": T("швидкість навчання", "learning rate"), "batch size": T("розмір пакета", "batch size"),
+         "KAN hidden width": ["8", "16", "32"], "AE batch size": ["32", "64", "128"], "TVG coefficient": ["0", "0.015"]}
+titles = {"learning rate": T("lr, ×10⁻³", "lr, ×10⁻³"), "batch size": T("пакет класиф.", "clf. batch"),
           "AE latent (A1 x16 / A2 x32 / A3 x64)": T("стиснення AE", "AE compression"),
-          "KAN grid G": T("сітка KAN G", "KAN grid G"), "KAN hidden width": T("ширина KAN", "KAN width")}
+          "KAN grid G": T("сітка KAN G", "KAN grid G"), "KAN hidden width": T("ширина KAN", "KAN width"),
+          "AE batch size": T("пакет AE", "AE batch"), "TVG coefficient": T("TVG", "TVG")}
 base = sm[sm.config == "default"].set_index("model")
-fig, ax = plt.subplots(1, 5, figsize=(16.5 * CM, 4.6 * CM), sharey=True)
+fig, ax = plt.subplots(1, 7, figsize=(16.5 * CM, 4.8 * CM), sharey=True)
 for j, p in enumerate(order):
     for model, col, mk in (("AEgate+CNN+KAN", "k", "o"), ("AEgate+CNN+MLP", "0.55", "s")):
         ys, es = [], []
@@ -233,11 +234,13 @@ for j, p in enumerate(order):
         ax[j].errorbar(xs, ys, yerr=es, fmt=mk + "-", color=col, ms=3, capsize=1.5, lw=0.8,
                        label=("CNN+KAN" if "KAN" in model else "CNN+MLP"))
     labs = order[p] if p != "AE latent (A1 x16 / A2 x32 / A3 x64)" else ["×16", "×32", "×64"]
+    if p == "learning rate": labs = [T("0,5", "0.5"), "1", "2", "5"]
+    labs = [T("немає", "off") if l == "0" else l.replace(".", ",") if UA and l == "0.015" else l for l in labs]
     labs = [l.replace("e-", "·10⁻").replace("2·10⁻3", "2·10⁻³").replace("·10⁻3", "·10⁻³").replace("·10⁻4", "·10⁻⁴") for l in labs]
     ax[j].set_xticks(range(len(labs))); ax[j].set_xticklabels(labs, fontsize=6.5)
     ax[j].set_title(titles[p], fontsize=7.5)
     dpos = order[p].index(default[p]); ax[j].axvline(dpos, color="gray", ls=":", lw=0.6)
-ax[0].set_ylabel("macro-F1 (k-fold)"); ax[0].legend(frameon=False, fontsize=6.5, loc="lower right")
+ax[0].set_ylabel("macro-F1 (k-fold)"); ax[4].legend(frameon=False, fontsize=6.5, loc="lower center")
 fig.tight_layout(w_pad=0.4)
 save(fig, "fig5_sensitivity.png")
 

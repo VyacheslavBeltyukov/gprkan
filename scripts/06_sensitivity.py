@@ -22,11 +22,14 @@ ap.add_argument("--out", default="results/sensitivity")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 
-DEFAULT = {"--lr-cnn": "2e-3", "--batch-clf": "128", "--variant": "A1", "--kan-grid": "10", "--kan-hidden": "16"}
+DEFAULT = {"--lr-cnn": "2e-3", "--batch-clf": "128", "--variant": "A1", "--kan-grid": "10", "--kan-hidden": "16",
+           "--batch-ae": "64", "--tvg-alpha": "0.015"}
 GRID = {"--lr-cnn": ["5e-4", "1e-3", "5e-3"], "--batch-clf": ["32", "64", "256"], "--variant": ["A2", "A3"],
-        "--kan-grid": ["5", "20"], "--kan-hidden": ["8", "32"]}
+        "--kan-grid": ["5", "20"], "--kan-hidden": ["8", "32"],
+        "--batch-ae": ["32", "128"], "--tvg-alpha": ["0"]}
 NAMES = {"--lr-cnn": "learning rate", "--batch-clf": "batch size", "--variant": "AE latent (A1 x16 / A2 x32 / A3 x64)",
-         "--kan-grid": "KAN grid G", "--kan-hidden": "KAN hidden width"}
+         "--kan-grid": "KAN grid G", "--kan-hidden": "KAN hidden width", "--batch-ae": "AE batch size",
+         "--tvg-alpha": "TVG coefficient"}
 
 configs = [("default", None, None)] + [(f"{k.strip('-')}={v}", k, v) for k, vs in GRID.items() for v in vs]
 script = os.path.join(os.path.dirname(__file__), "02_classify_mines.py")

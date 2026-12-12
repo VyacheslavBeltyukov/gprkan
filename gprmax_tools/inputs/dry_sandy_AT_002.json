@@ -1,0 +1,14 @@
+{
+ "name": "dry_sandy_AT_002",
+ "soil_id": 0,
+ "soil_name": "dry_sandy",
+ "cls": "AT",
+ "cx_m": 0.8936347582556194,
+ "cx_trace": 39.681737912780974,
+ "depth_m": 0.10822769286725598,
+ "seed": 25,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

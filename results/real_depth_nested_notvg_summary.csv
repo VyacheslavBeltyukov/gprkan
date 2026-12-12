@@ -1,0 +1,8 @@
+setting,mean,std
+nested (depth chosen in inner CV),0.895,0.015
+fixed depth 32,0.897,0.009
+fixed depth 48,0.917,0.008
+fixed depth 64,0.914,0.008
+fixed depth 96,0.927,0.009
+fixed depth 128,0.895,0.012
+fixed depth 170,0.894,0.033

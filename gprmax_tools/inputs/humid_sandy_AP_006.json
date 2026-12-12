@@ -1,0 +1,14 @@
+{
+ "name": "humid_sandy_AP_006",
+ "soil_id": 3,
+ "soil_name": "humid_sandy",
+ "cls": "AP",
+ "cx_m": 0.8984517452861082,
+ "cx_trace": 39.922587264305406,
+ "depth_m": 0.027853720282807633,
+ "seed": 195,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

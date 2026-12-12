@@ -1,0 +1,14 @@
+{
+ "name": "humid_humus_clean_011",
+ "soil_id": 4,
+ "soil_name": "humid_humus",
+ "cls": "clean",
+ "cx_m": 0.7508426189731401,
+ "cx_trace": 32.542130948657004,
+ "depth_m": 0.0,
+ "seed": 220,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

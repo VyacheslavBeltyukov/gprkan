@@ -1,0 +1,14 @@
+{
+ "name": "humid_limy_AT_001",
+ "soil_id": 5,
+ "soil_name": "humid_limy",
+ "cls": "AT",
+ "cx_m": 0.8868457379690308,
+ "cx_trace": 39.34228689845154,
+ "depth_m": 0.06035898787831534,
+ "seed": 284,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

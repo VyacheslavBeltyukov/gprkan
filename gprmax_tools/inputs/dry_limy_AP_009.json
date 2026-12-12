@@ -1,0 +1,14 @@
+{
+ "name": "dry_limy_AP_009",
+ "soil_id": 2,
+ "soil_name": "dry_limy",
+ "cls": "AP",
+ "cx_m": 0.7894706418687841,
+ "cx_trace": 34.4735320934392,
+ "depth_m": 0.06951255721810706,
+ "seed": 146,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

@@ -1,0 +1,14 @@
+{
+ "name": "humid_sandy_AT_000",
+ "soil_id": 3,
+ "soil_name": "humid_sandy",
+ "cls": "AT",
+ "cx_m": 0.916127413017799,
+ "cx_trace": 40.80637065088995,
+ "depth_m": 0.07905273465778796,
+ "seed": 179,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

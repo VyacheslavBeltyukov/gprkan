@@ -1,0 +1,14 @@
+{
+ "name": "humid_sandy_clutter_005",
+ "soil_id": 3,
+ "soil_name": "humid_sandy",
+ "cls": "clutter",
+ "cx_m": 0.7788108454326378,
+ "cx_trace": 33.94054227163189,
+ "depth_m": 0.13755785724746886,
+ "seed": 174,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

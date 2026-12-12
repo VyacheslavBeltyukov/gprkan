@@ -1,0 +1,14 @@
+{
+ "name": "humid_humus_clutter_001",
+ "soil_id": 4,
+ "soil_name": "humid_humus",
+ "cls": "clutter",
+ "cx_m": 0.7972879593035614,
+ "cx_trace": 34.86439796517807,
+ "depth_m": 0.112238062210041,
+ "seed": 222,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

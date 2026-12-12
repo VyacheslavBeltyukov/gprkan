@@ -1,0 +1,14 @@
+{
+ "name": "humid_limy_clutter_003",
+ "soil_id": 5,
+ "soil_name": "humid_limy",
+ "cls": "clutter",
+ "cx_m": 0.9198580566471719,
+ "cx_trace": 40.992902832358595,
+ "depth_m": 0.1472698316169455,
+ "seed": 276,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

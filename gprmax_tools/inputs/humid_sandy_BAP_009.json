@@ -1,0 +1,14 @@
+{
+ "name": "humid_sandy_BAP_009",
+ "soil_id": 3,
+ "soil_name": "humid_sandy",
+ "cls": "BAP",
+ "cx_m": 0.6810538080135133,
+ "cx_trace": 29.05269040067567,
+ "depth_m": 0.08655803994561853,
+ "seed": 208,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

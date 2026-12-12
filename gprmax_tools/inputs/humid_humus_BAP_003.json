@@ -1,0 +1,14 @@
+{
+ "name": "humid_humus_BAP_003",
+ "soil_id": 4,
+ "soil_name": "humid_humus",
+ "cls": "BAP",
+ "cx_m": 0.7933773023002184,
+ "cx_trace": 34.668865115010924,
+ "depth_m": 0.07480827047353791,
+ "seed": 254,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

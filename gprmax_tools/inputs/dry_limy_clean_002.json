@@ -1,0 +1,14 @@
+{
+ "name": "dry_limy_clean_002",
+ "soil_id": 2,
+ "soil_name": "dry_limy",
+ "cls": "clean",
+ "cx_m": 0.6955573886446378,
+ "cx_trace": 29.77786943223189,
+ "depth_m": 0.0,
+ "seed": 107,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

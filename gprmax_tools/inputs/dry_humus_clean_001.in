@@ -1,0 +1,14 @@
+#title: dry_humus_clean_001
+#domain: 1.6 0.7 0.004
+#dx_dy_dz: 0.004 0.004 0.004
+#time_window: 1.2e-08
+#material: 3.0 0.0 1.0 0.0 plastic
+#material: 3.0 1e-9 1.0 0.0 explosive
+#material: 7.0 0.001 1.0 0.0 stone
+#soil_peplinski: 0.4 0.1 1.2 2.66 0.02 0.08 soil
+#fractal_box: 0 0 0 1.6 0.5 0.004 1.5 1 1 1 50 soil soilbox 54
+#waveform: ricker 1 900000000 wave
+#hertzian_dipole: z 0.1 0.58 0 wave
+#rx: 0.1 0.58 0
+#src_steps: 0.02 0 0
+#rx_steps: 0.02 0 0

@@ -1,0 +1,14 @@
+{
+ "name": "dry_limy_clutter_001",
+ "soil_id": 2,
+ "soil_name": "dry_limy",
+ "cls": "clutter",
+ "cx_m": 0.9139424397941461,
+ "cx_trace": 40.697121989707306,
+ "depth_m": 0.0994965471593744,
+ "seed": 118,
+ "n_traces": 70,
+ "time_window": 1.2e-08,
+ "ground_y": 0.5,
+ "ant_y": 0.58
+}

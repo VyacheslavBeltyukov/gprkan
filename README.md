@@ -30,9 +30,10 @@ scripts/
   make_fake_synth.py      ЛИШЕ тест конвеєра (нефізичні дані)
 gprmax_tools/
   make_inputs.py          генерація .in: 6 ґрунтів × класи об'єктів
+  inputs/*.in, *.json     вхідні файли gprMax усіх 312 сцен, якими отримано опублікований набір (вихідні .h5 не зберігаються)
   run_batch.py            запуск gprMax 4.x + злиття трас (паралельно, з продовженням)
   convert_to_npz.py       *_merged.h5 → data/synth/*.npz
-  soil_table.py           фізичні величини ґрунтів (ε', σ, v, λ, загасання) за реалізацією gprMax
+  soil_table.py           фізичні величини ґрунтів (ε', ε'', σ, v, λ, загасання на 900 МГц з повної дебаївської проникності gprMax)
 docs/
   REVIEW_RESPONSE.md      відповідь на зауваження рецензентів з посиланнями на результати
   PARAMETERS_SOURCES.md   обґрунтування параметрів мін і ґрунтів, джерела
@@ -73,7 +74,7 @@ cd external\gprMax ; ..\..\.venv-gprmax\Scripts\python.exe -m pip install . --no
   полігон, об'єкти на глибині 5–15 см) з роботи P. Bestagini, F. Lombardi, M. Lualdi, F. Picetti, S. Tubaro,
   *Landmine Detection Using Autoencoders on Multipolarization GPR Volumetric Data*, IEEE TGRS 59(1):182–195, 2021,
   doi:10.1109/TGRS.2020.2984951 (https://ieeexplore.ieee.org/document/9103952); код і частина даних авторів:
-  https://tinyurl.com/lndmn. Покладіть файл у `data/`.
+  https://github.com/polimi-ispl/landmine_detection_autoencoder. Покладіть файл у `data/`.
 * Перевірка конвеєра без gprMax: `scripts/make_fake_synth.py` (нефізичні дані, числа не звітуються).
 
 ## 3. Відтворення результатів статті
@@ -83,6 +84,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py scripts\01_real_anomaly.py --device cuda --out results\real_anomaly.csv
 & $py scripts\01_real_anomaly.py --device cuda --tvg-alpha 0 --out results\real_anomaly_notvg.csv
 & $py scripts\07_real_depth_nested.py --device cuda --seeds 3
+& $py scripts\07_real_depth_nested.py --device cuda --seeds 3 --tvg-alpha 0 --out results/real_depth_nested_notvg
 # синтетика: усі системи, два протоколи
 & $py scripts\02_classify_mines.py --synth data\synth --protocol kfold --folds 5 --seeds 3 --hybrid --device cuda --out results\hybrid\kfold
 & $py scripts\02_classify_mines.py --synth data\synth --protocol loso --seeds 3 --hybrid --device cuda --out results\hybrid\loso
@@ -133,7 +135,7 @@ CNN+KAN (2-й етап) 75,9 тис. / 34,1 MFLOPs; наскрізна CNN 60,9 
 | У статті | Файл(и) | Скрипт |
 |---|---|---|
 | Табл. 1 (параметри ґрунтів) | `results/soil_table.csv`, `gprkan/config.py` (SOILS) | `gprmax_tools/soil_table.py` |
-| Табл. 2 (ROC-AUC, реальні дані) | `results/real_anomaly*_summary.csv`, `results/real_depth_nested_summary.csv` | 01, 07 |
+| Табл. 2 (ROC-AUC, реальні дані; протокол А — 01, Б — 07) | `results/real_anomaly*_summary.csv`, `results/real_depth_nested_summary.csv`, `results/real_depth_nested_notvg_summary.csv` | 01, 07 |
 | Табл. 3 (macro-F1 усіх систем) | `results/hybrid/{kfold,loso}_summary.csv` (усі прогони — `*_rows.csv`) | 02 |
 | Табл. 4 (парні порівняння) | `results/stats/comparisons.csv`, `summary_ci.csv` | 04 |
 | Табл. 5 (за ґрунтами) | `results/hybrid/{kfold,loso}_by_soil_summary.csv` | 02 |

@@ -45,6 +45,7 @@ ap.add_argument("--hybrid", action="store_true",
 ap.add_argument("--kan-grid", type=int, default=10, help="KAN spline grid intervals (CNN+KAN hybrids)")
 ap.add_argument("--lr-cnn", type=float, default=2e-3, help="learning rate of the CNN / CNN+head models")
 ap.add_argument("--batch-clf", type=int, default=128, help="batch size of the CNN / CNN+head models")
+ap.add_argument("--batch-ae", type=int, default=64, help="batch size of the autoencoder (at least 3000 steps either way)")
 ap.add_argument("--ae-cache", default=None,
                 help="folder to store / reuse trained AEs (key: data settings, variant, protocol, seed, fold); "
                      "the AE does not depend on classifier hyperparameters, so sensitivity runs can share it")
@@ -120,12 +121,13 @@ for seed in range(a.seeds):
         if a.ae_cache:
             os.makedirs(a.ae_cache, exist_ok=True)
             ck = os.path.join(a.ae_cache, f"{os.path.basename(os.path.normpath(a.synth))}_{a.protocol}{a.folds}_"
-                              f"{a.variant}_c{a.channels}_t{a.tvg_alpha}_d{a.depth_max}_e{a.epochs_ae}_s{seed}_f{fi}.pt")
+                              f"{a.variant}_c{a.channels}_t{a.tvg_alpha}_d{a.depth_max}_e{a.epochs_ae}"
+                              f"{'' if a.batch_ae == 64 else f'_b{a.batch_ae}'}_s{seed}_f{fi}.pt")
         if ck and os.path.exists(ck):
             ae = DualAutoencoder(a.variant, a.channels).to(a.device)
             ae.load_state_dict(torch.load(ck, map_location=a.device)); ae.eval()
         else:
-            ae = train_ae(A_tr, a.variant, a.epochs_ae, seed=seed, device=a.device)
+            ae = train_ae(A_tr, a.variant, a.epochs_ae, batch=a.batch_ae, seed=seed, device=a.device)
             if ck:
                 torch.save(ae.state_dict(), ck)
         o_val = ae_outputs(ae, A_val, a.device)
