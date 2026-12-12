@@ -1,16 +1,19 @@
-"""Figures 2-5 of the revised article, in Ukrainian or English, print-friendly (grayscale-safe markers / hatching).
+"""Figures 2-8 of the revised article, in Ukrainian or English, print-friendly (grayscale-safe markers / hatching).
 
   python scripts/09_paper_figures.py --lang ua
   python scripts/09_paper_figures.py --lang en
 
 Reads only files that the other scripts write (no training):
-  fig2  real data: object/clean amplitude ratio vs depth with the TVG gain; ROC-AUC vs depth window (fixed and nested CV)
+  fig2  synthetic B-scans: five classes in one soil; the same AT scene type in the six soils  <- data/synth
+  fig3  real data: object/clean amplitude ratio vs depth with the TVG gain; ROC-AUC vs depth window (fixed and nested CV)
         <- data/20170621_deg0_HHVV.npy, results/real_depth_nested_auc.csv
-  fig3  learning curves: dual AE (synthetic and real), stage-2 CNN+KAN vs CNN+MLP  <- results/curves/learning_curves.csv
-  fig4  causes of errors of AE-gate + CNN+KAN: error decomposition; gate ROC-AUC vs false alarm / recall per unseen soil
+  fig4  learning curves: dual AE (synthetic and real), stage-2 CNN+KAN vs CNN+MLP  <- results/curves/learning_curves.csv
+  fig6  confusion matrices of CNN and AEgate+CNN+KAN (k-fold, LOSO)  <- results/hybrid/*_confusion_*.csv
+  fig7  causes of errors of AE-gate + CNN+KAN: error decomposition; gate ROC-AUC vs false alarm / recall per unseen soil
         <- results/hybrid/*_confusion_AEgate_CNN_KAN.csv, results/hybrid/loso_rows.csv, loso_by_soil_summary.csv
-  figS  hyperparameter sensitivity (supplementary, not in the 8-page article)  <- results/sensitivity/summary.csv
-Output: results/figures/paper_<lang>/fig2..fig5.png (600 dpi)
+  fig5  hyperparameter sensitivity  <- results/sensitivity/summary.csv
+  fig8  anomaly-score scale per unseen soil and per-site threshold calibration  <- results/gate_calibration/*.csv
+Output: results/figures/paper_<lang>/fig2..fig8.png (600 dpi)
 """
 import argparse, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -55,7 +58,43 @@ def save(fig, name):
     fig.savefig(os.path.join(out, name), dpi=600, bbox_inches="tight"); plt.close(fig); print("saved", os.path.join(out, name))
 
 
-# ---------------------------------------------------------------- fig 2: real data, preprocessing
+# ---------------------------------------------------------------- fig 2: synthetic B-scans
+import glob
+from gprkan import preprocess as pp
+SYN = "data/synth"
+if glob.glob(os.path.join(SYN, "*.npz")):
+    def bscan(ax, f, title):
+        z = np.load(f, allow_pickle=True)
+        xp, _ = pp.preprocess_profiles(z["data"][None].astype(np.float64))
+        v = np.percentile(np.abs(xp), 99.5)
+        ax.imshow(xp[0], aspect="auto", cmap="gray", vmin=-v, vmax=v, extent=(0, 70, 170, 0))
+        if str(z["cls"]) != "clean":
+            ax.axvline(float(z["cx_trace"]), color="w", ls="--", lw=0.5)
+        ax.set_title(title, fontsize=7); ax.tick_params(labelsize=6)
+        return z
+    fig = plt.figure(figsize=(16.5 * CM, 11.0 * CM))
+    sub = fig.subfigures(2, 1, hspace=0.12)
+    top = sub[0].subplots(1, 5, sharey=True)
+    CLS_T = {"clean": T("чистий ґрунт", "clean soil"), "clutter": T("клатер", "clutter"), "AT": "AT", "AP": "AP", "BAP": "BAP"}
+    for j, c in enumerate(["clean", "clutter", "AT", "AP", "BAP"]):
+        f = os.path.join(SYN, f"dry_sandy_{c}_000.npz")
+        z = np.load(f, allow_pickle=True)
+        d = "" if c == "clean" else (", %.0f " % (float(z["depth_m"]) * 100)) + T("см", "cm")
+        bscan(top[j], f, CLS_T[c] + d)
+        top[j].set_xlabel(T("траса", "trace"), fontsize=7)
+    top[0].set_ylabel(T("відлік", "sample"), fontsize=7)
+    sub[0].text(0.5, -0.07, "а)" if UA else "a)", ha="center", va="top", fontsize=9, transform=sub[0].transSubfigure)
+    bot = sub[1].subplots(1, 6, sharey=True)
+    for j, sn in enumerate(SOIL_NAMES):
+        f = os.path.join(SYN, f"{sn}_AT_000.npz")
+        z = np.load(f, allow_pickle=True)
+        bscan(bot[j], f, SOIL[sn].replace("\n", " ") + "\n" + ("AT, %.0f " % (float(z["depth_m"]) * 100)) + T("см", "cm"))
+        bot[j].set_xlabel(T("траса", "trace"), fontsize=7)
+    bot[0].set_ylabel(T("відлік", "sample"), fontsize=7)
+    sub[1].text(0.5, -0.07, "б)" if UA else "b)", ha="center", va="top", fontsize=9, transform=sub[1].transSubfigure)
+    save(fig, "fig2_bscans.png")
+
+# ---------------------------------------------------------------- fig 3: real data, preprocessing
 if os.path.exists(a.npy):
     from gprkan import preprocess as pp
     from gprkan.data import load_real
@@ -89,7 +128,7 @@ if os.path.exists(a.npy):
     ax[1].set_xticks(fx.index); ax[1].legend(loc="lower left", frameon=False)
     panel(ax[1], "б)" if UA else "b)")
     fig.tight_layout(w_pad=2.5)
-    save(fig, "fig2_real_depth.png")
+    save(fig, "fig3_real_depth.png")
 
 # ---------------------------------------------------------------- fig 3: learning curves
 lc = pd.read_csv("results/curves/learning_curves.csv")
@@ -112,9 +151,31 @@ ax[1].set_yscale("log"); ax[1].set_xlabel(T("крок оптимізатора",
 ax[1].legend(frameon=False, fontsize=6.5, loc="upper left", bbox_to_anchor=(1.0, 1.0))
 panel(ax[1], "б)" if UA else "b)")
 fig.tight_layout(w_pad=2.5)
-save(fig, "fig3_learning_curves.png")
+save(fig, "fig4_learning_curves.png")
 
-# ---------------------------------------------------------------- fig 4: causes of errors
+# ---------------------------------------------------------------- fig 6: confusion matrices
+LAB = [T("чист.", "clean"), T("клат.", "clut."), "AT", "AP", "BAP"]
+fig, ax = plt.subplots(1, 4, figsize=(16.5 * CM, 4.6 * CM))
+for j, (m, proto, ttl) in enumerate((("CNN-e2e", "kfold", "CNN, k-fold"), ("CNN-e2e", "loso", "CNN, LOSO"),
+                                     ("AEgate_CNN_KAN", "kfold", "AEgate+CNN+KAN, k-fold"),
+                                     ("AEgate_CNN_KAN", "loso", "AEgate+CNN+KAN, LOSO"))):
+    c = pd.read_csv(f"results/hybrid/{proto}_confusion_{m}.csv", index_col=0).to_numpy()
+    r = c / c.sum(1, keepdims=True)
+    ax[j].imshow(r, cmap="Greys", vmin=0, vmax=1.6)
+    for i in range(5):
+        for k in range(5):
+            if c[i, k]:
+                ax[j].text(k, i, str(c[i, k]), ha="center", va="center", fontsize=5.5, color="k")
+    ax[j].set_xticks(range(5)); ax[j].set_xticklabels(LAB, fontsize=5.5)
+    ax[j].set_yticks(range(5)); ax[j].set_yticklabels(LAB if j == 0 else [], fontsize=5.5)
+    ax[j].set_title(ttl, fontsize=6.5)
+    ax[j].set_xlabel(T("прогноз", "predicted"), fontsize=6.5)
+    panel(ax[j], "абвг"[j] + ")" if UA else "abcd"[j] + ")")
+ax[0].set_ylabel(T("істинний клас", "true class"), fontsize=6.5)
+fig.tight_layout(w_pad=0.6)
+save(fig, "fig6_confusion.png")
+
+# ---------------------------------------------------------------- fig 7: causes of errors
 fig, ax = plt.subplots(1, 2, figsize=(16.5 * CM, 5.4 * CM), gridspec_kw={"width_ratios": [1, 2.2]})
 cats = [T("хибні тривоги\nгейта", "gate false\nalarms"), T("пропуски\nгейта", "gate\nmisses"), T("неправильний\nтип", "wrong\ntype")]
 hatch = ["", "////", "...."]
@@ -148,7 +209,7 @@ ax[1].set_xticks(xs); ax[1].set_xticklabels([SOIL[s] for s in SOIL_NAMES], fonts
 ax[1].set_ylim(0, 1.3); ax[1].legend(frameon=False, ncol=3, loc="upper center", fontsize=6.5)
 panel(ax[1], "б)" if UA else "b)")
 fig.tight_layout(w_pad=1.0)
-save(fig, "fig4_error_causes.png")
+save(fig, "fig7_error_causes.png")
 
 # ---------------------------------------------------------------- fig 5: sensitivity
 sm = pd.read_csv("results/sensitivity/summary.csv")
@@ -178,4 +239,43 @@ for j, p in enumerate(order):
     dpos = order[p].index(default[p]); ax[j].axvline(dpos, color="gray", ls=":", lw=0.6)
 ax[0].set_ylabel("macro-F1 (k-fold)"); ax[0].legend(frameon=False, fontsize=6.5, loc="lower right")
 fig.tight_layout(w_pad=0.4)
-save(fig, "figS_sensitivity.png")
+save(fig, "fig5_sensitivity.png")
+
+# ---------------------------------------------------------------- fig 8: anomaly-score scale, per-site calibration
+if os.path.exists("results/gate_calibration/scores.csv"):
+    sc = pd.read_csv("results/gate_calibration/scores.csv")
+    cr = pd.read_csv("results/gate_calibration/rows.csv")
+    fig, ax = plt.subplots(1, 2, figsize=(16.5 * CM, 5.6 * CM), gridspec_kw={"width_ratios": [1.5, 1]})
+    xs = np.arange(len(SOIL_NAMES)); w = 0.26
+    groups = (("test_clean", T("чисті (тест. ґрунт)", "clean (test soil)"), "white", ""),
+              ("test_clutter", T("клатер", "clutter"), "0.8", ""),
+              ("mine", T("міни", "mines"), "0.45", ""))
+    for gi, (g, lab, col, h) in enumerate(groups):
+        data = []
+        for sn in SOIL_NAMES:
+            d = sc[sc.test_soil == sn]
+            v = d[d.group.isin(["test_AT", "test_AP", "test_BAP"])].score if g == "mine" else d[d.group == g].score
+            data.append(np.log10(np.clip(v.to_numpy(), 1e-3, None)))
+        bp = ax[0].boxplot(data, positions=xs + (gi - 1) * w, widths=w * 0.85, patch_artist=True, showfliers=False,
+                           whis=(5, 95), medianprops=dict(color="k", lw=0.8), boxprops=dict(lw=0.5),
+                           whiskerprops=dict(lw=0.5), capprops=dict(lw=0.5))
+        for b in bp["boxes"]:
+            b.set_facecolor(col)
+        ax[0].plot([], [], "s", color=col, mec="k", mew=0.5, label=lab)
+    ax[0].axhline(0, color="k", ls="--", lw=0.7, label=T("перенесений поріг T", "transferred threshold T"))
+    ax[0].set_xticks(xs); ax[0].set_xticklabels([SOIL[s] for s in SOIL_NAMES], fontsize=6.5)
+    ax[0].set_ylabel(T("lg(A / T)", "log10(A / T)"))
+    ax[0].legend(frameon=False, fontsize=6, ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.0), columnspacing=1.0, handletextpad=0.4)
+    panel(ax[0], "а)" if UA else "a)")
+    tr = cr[cr.method == "transferred"].groupby("test_soil")[["false_alarm", "recall"]].mean().reindex(SOIL_NAMES)
+    n3 = cr[(cr.method == "site_calibrated") & (cr.n_cal == cr.n_cal.max())].groupby("test_soil")[["false_alarm", "recall"]].mean().reindex(SOIL_NAMES)
+    ax[1].plot(xs, tr.false_alarm, "ko--", ms=3, label=T("хибні тривоги, поріг T", "false alarms, threshold T"))
+    ax[1].plot(xs, n3.false_alarm, "ko-", ms=3, mfc="white", label=T("хибні тривоги, калібрування", "false alarms, calibrated"))
+    ax[1].plot(xs, tr.recall, "s--", color="0.5", ms=3, label=T("повнота, поріг T", "recall, threshold T"))
+    ax[1].plot(xs, n3.recall, "s-", color="0.5", mfc="white", ms=3, label=T("повнота, калібрування", "recall, calibrated"))
+    ax[1].set_xticks(xs); ax[1].set_xticklabels([SOIL[s] for s in SOIL_NAMES], fontsize=6.5)
+    ax[1].set_ylim(-0.03, 1.03)
+    ax[1].legend(frameon=False, fontsize=5.8, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
+    panel(ax[1], "б)" if UA else "b)")
+    fig.tight_layout(w_pad=1.5)
+    save(fig, "fig8_gate_scale.png")

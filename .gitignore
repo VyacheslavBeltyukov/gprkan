@@ -9,3 +9,4 @@ results/smoke/
 gprmax_tools/inputs/
 external/
 results/sensitivity/ae_cache/
+results/gate_calibration/ae_cache/

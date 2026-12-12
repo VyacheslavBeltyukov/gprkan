@@ -21,7 +21,7 @@ identifiers:
     value: "10.5281/zenodo.25102534"
     description: "Software archive (Zenodo)"
   - type: doi
-    value: "10.5281/zenodo.25102831"
+    value: "10.5281/zenodo.25102830"
     description: "Synthetic gprMax B-scan dataset (Zenodo)"
 keywords:
   - ground-penetrating radar

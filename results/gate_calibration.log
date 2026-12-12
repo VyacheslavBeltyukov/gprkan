@@ -1,0 +1,50 @@
+seed0 dry_sandy    T-transfer: FA=0.083 rec=0.940 | site(n=3): FA=0.222 rec=0.940
+seed0 dry_humus    T-transfer: FA=1.000 rec=1.000 | site(n=3): FA=0.194 rec=1.000
+seed0 dry_limy     T-transfer: FA=0.000 rec=1.000 | site(n=3): FA=0.000 rec=1.000
+seed0 humid_sandy  T-transfer: FA=0.000 rec=0.944 | site(n=3): FA=0.139 rec=1.000
+seed0 humid_humus  T-transfer: FA=0.000 rec=0.880 | site(n=3): FA=0.250 rec=1.000
+seed0 humid_limy   T-transfer: FA=0.000 rec=0.784 | site(n=3): FA=0.083 rec=0.980
+seed1 dry_sandy    T-transfer: FA=0.083 rec=0.960 | site(n=3): FA=0.056 rec=0.960
+seed1 dry_humus    T-transfer: FA=0.271 rec=1.000 | site(n=3): FA=0.083 rec=1.000
+seed1 dry_limy     T-transfer: FA=0.000 rec=1.000 | site(n=3): FA=0.222 rec=1.000
+seed1 humid_sandy  T-transfer: FA=0.000 rec=0.907 | site(n=3): FA=0.028 rec=1.000
+seed1 humid_humus  T-transfer: FA=0.000 rec=0.880 | site(n=3): FA=0.167 rec=1.000
+seed1 humid_limy   T-transfer: FA=0.000 rec=0.784 | site(n=3): FA=0.028 rec=0.961
+seed2 dry_sandy    T-transfer: FA=0.354 rec=0.980 | site(n=3): FA=0.000 rec=0.960
+seed2 dry_humus    T-transfer: FA=0.208 rec=1.000 | site(n=3): FA=0.250 rec=1.000
+seed2 dry_limy     T-transfer: FA=0.000 rec=1.000 | site(n=3): FA=0.056 rec=1.000
+seed2 humid_sandy  T-transfer: FA=0.000 rec=0.944 | site(n=3): FA=0.083 rec=1.000
+seed2 humid_humus  T-transfer: FA=0.000 rec=0.880 | site(n=3): FA=0.028 rec=1.000
+seed2 humid_limy   T-transfer: FA=0.000 rec=0.784 | site(n=3): FA=0.222 rec=1.000
+                                   gate_auc  thr_ratio  false_alarm  recall  clean_median_over_T  clean_q95_over_T
+test_soil   method          n_cal                                                                                 
+dry_humus   site_calibrated 1           NaN      2.338        0.319   1.000                  NaN               NaN
+                            2           NaN      2.720        0.153   1.000                  NaN               NaN
+                            3           NaN      3.011        0.131   1.000                  NaN               NaN
+            transferred     0         1.000      1.000        0.493   1.000                1.884             3.225
+dry_limy    site_calibrated 1           NaN      0.375        0.223   1.000                  NaN               NaN
+                            2           NaN      0.403        0.144   1.000                  NaN               NaN
+                            3           NaN      0.404        0.150   1.000                  NaN               NaN
+            transferred     0         1.000      1.000        0.000   1.000                0.290             0.452
+dry_sandy   site_calibrated 1           NaN      0.968        0.367   0.966                  NaN               NaN
+                            2           NaN      1.146        0.170   0.957                  NaN               NaN
+                            3           NaN      1.177        0.126   0.954                  NaN               NaN
+            transferred     0         0.973      1.000        0.174   0.960                0.801             1.237
+humid_humus site_calibrated 1           NaN      0.106        0.265   1.000                  NaN               NaN
+                            2           NaN      0.109        0.188   1.000                  NaN               NaN
+                            3           NaN      0.113        0.123   1.000                  NaN               NaN
+            transferred     0         1.000      1.000        0.000   0.880                0.092             0.117
+humid_limy  site_calibrated 1           NaN      0.159        0.309   0.992                  NaN               NaN
+                            2           NaN      0.174        0.179   0.985                  NaN               NaN
+                            3           NaN      0.182        0.125   0.981                  NaN               NaN
+            transferred     0         0.997      1.000        0.000   0.784                0.135             0.194
+humid_sandy site_calibrated 1           NaN      0.298        0.295   0.998                  NaN               NaN
+                            2           NaN      0.317        0.160   0.999                  NaN               NaN
+                            3           NaN      0.327        0.120   1.000                  NaN               NaN
+            transferred     0         1.000      1.000        0.000   0.932                0.217             0.347
+                       false_alarm  recall
+method          n_cal                     
+site_calibrated 1            0.296   0.993
+                2            0.166   0.990
+                3            0.129   0.989
+transferred     0            0.111   0.926

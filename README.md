@@ -60,7 +60,7 @@ cd external\gprMax ; ..\..\.venv-gprmax\Scripts\python.exe -m pip install . --no
 ```
 
 ## 2. Дані
-* **Синтетика:** архів `data/synth/*.npz` — на Zenodo: https://doi.org/10.5281/zenodo.25102831, або згенерувати заново
+* **Синтетика:** архів `data/synth/*.npz` — на Zenodo: https://doi.org/10.5281/zenodo.25102830, або згенерувати заново
   (~2,6 год на 6-ядерному CPU):
   ```powershell
   .\.venv-gprmax\Scripts\python.exe gprmax_tools\make_inputs.py --per-class 10 --clean 12
@@ -164,4 +164,4 @@ CNN+KAN (2-й етап) 75,9 тис. / 34,1 MFLOPs; наскрізна CNN 60,9 
 MIT (`LICENSE`). Як цитувати: `CITATION.cff`.
 
 * Код (архів Zenodo): https://doi.org/10.5281/zenodo.25102534
-* Синтетичний датасет gprMax: https://doi.org/10.5281/zenodo.25102831
+* Синтетичний датасет gprMax: https://doi.org/10.5281/zenodo.25102830
