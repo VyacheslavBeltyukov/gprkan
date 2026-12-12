@@ -63,8 +63,8 @@ K = len(OBJ)
 D = load_synth(a.synth)
 keep = np.isin(D["cls"], CLASSES)
 print("sources:", set(D["source"]), "| scenes kept", keep.sum(), "of", len(keep))
-if "fake" in set(D["source"]):
-    print("!! WARNING: fake (non-physical) data - pipeline test only, do not report these numbers !!")
+if {"dummy", "fake"} & set(D["source"]):
+    print("!! WARNING: dummy (non-physical) test data - pipeline test only, do not report these numbers !!")
 x_all, soil, cls, cx = D["x"][keep], D["soil"][keep], D["cls"][keep], D["cx"][keep]
 xp, dead = pp.preprocess_profiles(x_all, a.tvg_alpha)
 xp = xp[:, :a.depth_max]

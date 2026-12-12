@@ -14,7 +14,7 @@ def load_real(path):
 
 
 def load_synth(folder):
-    """Load all *.npz written by gprmax_tools/convert_to_npz.py (or scripts/make_fake_synth.py)."""
+    """Load all *.npz written by gprmax_tools/convert_to_npz.py (or scripts/make_dummy_data_for_tests.py, test data only)."""
     files = sorted(glob.glob(os.path.join(folder, "*.npz")))
     if not files:
         raise FileNotFoundError(f"no .npz in {folder}")

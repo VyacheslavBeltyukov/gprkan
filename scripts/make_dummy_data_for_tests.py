@@ -1,4 +1,4 @@
-"""PIPELINE TEST ONLY: fast numpy hyperbola 'simulator' in the same .npz format as gprMax conversion.
+"""PIPELINE TEST ONLY (unit-test data): fast numpy hyperbola generator in the same .npz format as the gprMax conversion.
 Results obtained on this data are NOT physical and must never be reported in the article."""
 import argparse, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -6,7 +6,7 @@ import numpy as np
 from gprkan.config import SOILS, SYNTH_TRACES, SYNTH_TRACE_STEP_M, DEPTH_SAMPLES
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--out", default="data/fake_synth"); ap.add_argument("--per-class", type=int, default=8)
+ap.add_argument("--out", default="data/dummy_test_data"); ap.add_argument("--per-class", type=int, default=8)
 ap.add_argument("--clean", type=int, default=10); ap.add_argument("--seed", type=int, default=0)
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 rng = np.random.RandomState(a.seed)
@@ -45,6 +45,6 @@ for s in SOILS:
                         B[:, tr] += 0.5 * ricker(t_ax - (1.5 + 2 * 0.03 / v), 0.9)
             np.savez_compressed(os.path.join(a.out, f"{s['name']}_{cls}_{j:03d}.npz"), data=B.astype(np.float32),
                                 soil_id=s["id"], soil_name=s["name"], cls=cls, cx_trace=cx_tr, depth_m=depth,
-                                source="fake", seed=n)
+                                source="dummy", seed=n)
             n += 1
-print("wrote", n, "fake scenes to", a.out)
+print("wrote", n, "dummy test scenes to", a.out)

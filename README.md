@@ -8,7 +8,7 @@ considering soil characteristics*), НУ «Львівська політехні
 Система двоетапна.
 1. **Виявлення.** Двопрохідний згортковий автоенкодер (`x → z1 → x̂ → z2`, оцінка `A(x) = MSE(z1, z2)`) навчається
    лише на чистому ґрунті, тому розмічені міни для цього етапу не потрібні.
-2. **Розпізнавання типу** (клатер / AT / AP / BAP [/ M14]): CNN-ознаки + голова KAN (порівнюється з MLP тієї ж кількості
+2. **Розпізнавання типу** (клатер / AT / AP / BAP; у коді є опційний клас M14 — `make_inputs.py --classes ... M14`, у статті та опублікованому наборі його немає): CNN-ознаки + голова KAN (порівнюється з MLP тієї ж кількості
    параметрів, лінійною головою, SVM, RF, класифікаторами на ознаках AE і наскрізною CNN без автоенкодера).
 
 Дані: 312 синтетичних B-scan gprMax (6 ґрунтів за моделлю Пеплінскі) і реальна зйомка (66 профілів).
@@ -27,7 +27,8 @@ scripts/
   08_eda_figures.py       розвідувальний аналіз: профілі, амплітуда за глибиною, ґрунти, фізика ґрунту vs якість
   09_paper_figures.py     рисунки 2–8 статті (--lang ua|en) з готових результатів, без навчання
   10_gate_calibration.py  гейт на невідомому ґрунті (LOSO): зсув шкали A(x) і калібрування порога за чистими профілями ділянки
-  make_fake_synth.py      ЛИШЕ тест конвеєра (нефізичні дані)
+  11_efficiency_hybrid.py параметри, FLOPs і час на CPU для всіх систем табл. 3 (без навчання) → results/efficiency_all.csv
+  make_dummy_data_for_tests.py  тестові дані для перевірки конвеєра без gprMax (нефізичні; жодне число статті на них не отримано)
 gprmax_tools/
   make_inputs.py          генерація .in: 6 ґрунтів × класи об'єктів
   inputs/*.in, *.json     вхідні файли gprMax усіх 312 сцен, якими отримано опублікований набір (вихідні .h5 не зберігаються)
@@ -75,7 +76,8 @@ cd external\gprMax ; ..\..\.venv-gprmax\Scripts\python.exe -m pip install . --no
   *Landmine Detection Using Autoencoders on Multipolarization GPR Volumetric Data*, IEEE TGRS 59(1):182–195, 2021,
   doi:10.1109/TGRS.2020.2984951 (https://ieeexplore.ieee.org/document/9103952); код і частина даних авторів:
   https://github.com/polimi-ispl/landmine_detection_autoencoder. Покладіть файл у `data/`.
-* Перевірка конвеєра без gprMax: `scripts/make_fake_synth.py` (нефізичні дані, числа не звітуються).
+* Перевірка конвеєра без gprMax (аналог модульного тесту): `scripts/make_dummy_data_for_tests.py` створює нефізичні
+  тестові B-scan у тому ж форматі `.npz`; `02_classify_mines.py` на них виводить попередження, а числа з них ніде не звітуються.
 
 ## 3. Відтворення результатів статті
 ```powershell
@@ -137,6 +139,7 @@ CNN+KAN (2-й етап) 75,9 тис. / 34,1 MFLOPs; наскрізна CNN 60,9 
 | Табл. 1 (параметри ґрунтів) | `results/soil_table.csv`, `gprkan/config.py` (SOILS) | `gprmax_tools/soil_table.py` |
 | Табл. 2 (ROC-AUC, реальні дані; протокол А — 01, Б — 07) | `results/real_anomaly*_summary.csv`, `results/real_depth_nested_summary.csv`, `results/real_depth_nested_notvg_summary.csv` | 01, 07 |
 | Табл. 3 (macro-F1 усіх систем) | `results/hybrid/{kfold,loso}_summary.csv` (усі прогони — `*_rows.csv`) | 02 |
+| Вартість обчислень (абзац «Вартість обчислень») | `results/efficiency_all.csv` | 11 |
 | Табл. 4 (парні порівняння) | `results/stats/comparisons.csv`, `summary_ci.csv` | 04 |
 | Табл. 5 (за ґрунтами) | `results/hybrid/{kfold,loso}_by_soil_summary.csv` | 02 |
 | Вартість обчислень | `results/hybrid/kfold_efficiency.csv` | 02 |
