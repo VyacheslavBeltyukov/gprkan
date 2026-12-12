@@ -25,7 +25,8 @@ scripts/
   06_sensitivity.py       чутливість до гіперпараметрів (lr, партія, латентний простір AE, сітка/ширина KAN)
   07_real_depth_nested.py вибір вікна глибини на реальних даних у вкладеній крос-валідації
   08_eda_figures.py       розвідувальний аналіз: профілі, амплітуда за глибиною, ґрунти, фізика ґрунту vs якість
-  09_paper_figures.py     рисунки 2–4 статті + figS (чутливість) (--lang ua|en) з готових результатів, без навчання
+  09_paper_figures.py     рисунки 2–8 статті (--lang ua|en) з готових результатів, без навчання
+  10_gate_calibration.py  гейт на невідомому ґрунті (LOSO): зсув шкали A(x) і калібрування порога за чистими профілями ділянки
   make_fake_synth.py      ЛИШЕ тест конвеєра (нефізичні дані)
 gprmax_tools/
   make_inputs.py          генерація .in: 6 ґрунтів × класи об'єктів
@@ -91,6 +92,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py scripts\06_sensitivity.py --device cuda --seeds 2
 & $py scripts\03_make_figures.py --classify results\hybrid\kfold --out results\figures\kfold
 & $py scripts\08_eda_figures.py
+& $py scripts\10_gate_calibration.py --device cuda --seeds 3
 & $py scripts\09_paper_figures.py --lang ua ; & $py scripts\09_paper_figures.py --lang en
 ```
 Час на RTX 4060 + Ryzen 5 5600: 02 — ~40 хв на протокол; 06 — кілька годин; 07 — ~1,5 год.
@@ -126,6 +128,25 @@ $py = ".\.venv\Scripts\python.exe"
 Ефективність (1 патч, CPU, 1 потік; `results/hybrid/kfold_efficiency.csv`): AE 55,8 тис. параметрів / 68,7 MFLOPs;
 CNN+KAN (2-й етап) 75,9 тис. / 34,1 MFLOPs; наскрізна CNN 60,9 тис. / 34,1 MFLOPs.
 
+## 4a. Відповідність таблиць і рисунків статті файлам результатів
+
+| У статті | Файл(и) | Скрипт |
+|---|---|---|
+| Табл. 1 (параметри ґрунтів) | `results/soil_table.csv`, `gprkan/config.py` (SOILS) | `gprmax_tools/soil_table.py` |
+| Табл. 2 (ROC-AUC, реальні дані) | `results/real_anomaly*_summary.csv`, `results/real_depth_nested_summary.csv` | 01, 07 |
+| Табл. 3 (macro-F1 усіх систем) | `results/hybrid/{kfold,loso}_summary.csv` (усі прогони — `*_rows.csv`) | 02 |
+| Табл. 4 (парні порівняння) | `results/stats/comparisons.csv`, `summary_ci.csv` | 04 |
+| Табл. 5 (за ґрунтами) | `results/hybrid/{kfold,loso}_by_soil_summary.csv` | 02 |
+| Вартість обчислень | `results/hybrid/kfold_efficiency.csv` | 02 |
+| Рис. 2 (приклади B-scan) | `data/synth/*.npz` | 09 |
+| Рис. 3 (реальні дані, вікно глибини) | `results/real_depth_nested_auc.csv`, `real_depth_nested_selection.csv` | 07, 09 |
+| Рис. 4 (криві навчання) | `results/curves/learning_curves.csv` | 05, 09 |
+| Рис. 5 (чутливість) | `results/sensitivity/summary.csv` | 06, 09 |
+| Рис. 6, 7 (матриці помилок, причини помилок) | `results/hybrid/*_confusion_*.csv`, `loso_rows.csv`, `loso_by_soil_summary.csv` | 02, 09 |
+| Рис. 8 (шкала A(x), калібрування порога) | `results/gate_calibration/{rows,summary,scores}.csv` | 10, 09 |
+
+Рисунки статті: `results/figures/paper_ua/`, `results/figures/paper_en/`.
+
 ## 5. Важливі деталі реалізації
 * `train_ae(min_steps=3000)`: AE ~500 кроків перебуває на плато x̂ ≈ 0 (криві навчання), тому навчання — за кількістю
   кроків, а не епох. `train_classifier(min_steps=1000)` — те саме правило для всіх класифікаторів.
@@ -136,7 +157,7 @@ CNN+KAN (2-й етап) 75,9 тис. / 34,1 MFLOPs; наскрізна CNN 60,9 
 
 ## 6. Обмеження
 2-D (TMz) модель; AP відповідає PMN-4, BAP — умовна модель (`docs/PARAMETERS_SOURCES.md`); модель Пеплінскі чинна до
-1,3 ГГц при спектрі імпульсу до ~2,5 ГГц; сітка 4 мм — 6–8 клітинок на довжину хвилі у вологих ґрунтах; реальні
+1,3 ГГц при спектрі імпульсу до ~2,5 ГГц; сітка 4 мм — 6–8 клітинок на довжину хвилі на 2,5 ГГц у вологих ґрунтах (≥17 на 900 МГц); реальні
 дані — один ґрунт, 12 чистих профілів, мітки на рівні профілю. Розкид за фолдами не незалежний — див. тест Надо–Бенджіо.
 
 ## Ліцензія та цитування
