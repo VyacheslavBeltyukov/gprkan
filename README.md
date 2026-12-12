@@ -25,6 +25,7 @@ scripts/
   06_sensitivity.py       чутливість до гіперпараметрів (lr, партія, латентний простір AE, сітка/ширина KAN)
   07_real_depth_nested.py вибір вікна глибини на реальних даних у вкладеній крос-валідації
   08_eda_figures.py       розвідувальний аналіз: профілі, амплітуда за глибиною, ґрунти, фізика ґрунту vs якість
+  09_paper_figures.py     рисунки 2–4 статті + figS (чутливість) (--lang ua|en) з готових результатів, без навчання
   make_fake_synth.py      ЛИШЕ тест конвеєра (нефізичні дані)
 gprmax_tools/
   make_inputs.py          генерація .in: 6 ґрунтів × класи об'єктів
@@ -90,6 +91,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py scripts\06_sensitivity.py --device cuda --seeds 2
 & $py scripts\03_make_figures.py --classify results\hybrid\kfold --out results\figures\kfold
 & $py scripts\08_eda_figures.py
+& $py scripts\09_paper_figures.py --lang ua ; & $py scripts\09_paper_figures.py --lang en
 ```
 Час на RTX 4060 + Ryzen 5 5600: 02 — ~40 хв на протокол; 06 — кілька годин; 07 — ~1,5 год.
 
